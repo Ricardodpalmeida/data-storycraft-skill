@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-12-01)
+
+- Documentation only: Clarify the packaged README link to the complete worked example. Agent instructions, code, operational references, tests, templates, dependencies and configuration are unchanged.
+
 ## 0.2.6 (2026-11-16)
 
 - Documentation only: Make the packaged README self-contained with a short overview and a direct link to its canonical ClawHub page. Agent instructions, code, operational references, examples, templates, dependencies and configuration are unchanged.
