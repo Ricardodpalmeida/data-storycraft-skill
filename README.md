@@ -9,13 +9,27 @@
   <img alt="Works with Claude Code, Claude.ai and Codex" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Claude.ai%20%C2%B7%20Codex-6B7280?style=flat-square">
 </p>
 
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#before-and-after">Before and after</a> · <a href="#how-it-works">How it works</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#what-is-inside">Package contents</a>
+</p>
+
 Most charts show data. Few make a point. **data-storycraft** is an Agent Skill that makes your coding agent work like a data storyteller: it starts from the audience and the decision, picks the chart that is easiest to read, strips the clutter, uses emphasis to make the message clear, writes the takeaway as the title, and structures decks so the slide titles alone tell the story.
 
 Inspired by Storytelling with Data by Cole Nussbaumer Knaflic.
 
-## Quick navigation
+## Quick start
 
-[Before and after](#before-and-after) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Install](#install) · [Package contents](#what-is-inside)
+```bash
+npx skills add Ricardodpalmeida/data-storycraft-skill
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other agents that read Agent Skills. On OpenClaw:
+
+```bash
+openclaw skills install @ricardodpalmeida/data-storycraft --global
+```
+
+Then ask for what you need: "plot this CSV for my CFO", or "this slide is confusing, fix it". Claude.ai and per-project installs are under [Install](#install).
 
 ## Before and after
 
@@ -162,9 +176,11 @@ More skills by the same author:
 
 | Skill | What it does |
 |---|---|
+| [data-storycraft](https://github.com/Ricardodpalmeida/data-storycraft-skill) | Turn analysis into charts, slides and reports that make the point |
 | [Whetstone](https://github.com/Ricardodpalmeida/whetstone) | Scale your coding agent's engineering care to the risk of each change |
 | [Excalidraw Diagrams](https://github.com/Ricardodpalmeida/openclaw-excalidraw-diagrams) | Draw clean, hand-drawn Excalidraw diagrams for Obsidian or excalidraw.com |
 | [Book Capture for Obsidian](https://github.com/Ricardodpalmeida/book-capture-obsidian-skill) | Turn photos, ISBNs or Goodreads exports into Obsidian book notes |
 | [Microsoft Learn MCP](https://github.com/Ricardodpalmeida/openclaw-mslearn-mcp) | Ground Microsoft answers in current Learn docs and code samples |
 | [Multi-cloud Docs](https://github.com/Ricardodpalmeida/multicloud-docs) | Ground cloud and AI platform answers in each vendor's own current docs |
+| [Self-Improvement Memory](https://github.com/Ricardodpalmeida/self-improvement-memory) | Remember what your agents tried, why, and whether it worked |
 | [LadybugDB openCypher](https://clawhub.ai/ricardodpalmeida/skills/ladybug-opencypher-updated) | Work with LadybugDB property graphs using openCypher and Python |
