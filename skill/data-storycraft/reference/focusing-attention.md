@@ -6,7 +6,7 @@ The eye registers these before conscious thought: orientation, shape, line lengt
 
 Encode quantities only with attributes people read as magnitude: length and position, and less precisely width, size and intensity. Hue and shape are categorical.
 
-Short-term memory holds about four chunks, which is why direct labels beat a legend once there are more than a few series.
+Short-term memory is limited, so direct labels can reduce repeated legend lookups. When labels would collide, a stable legend, grouping or small multiples may be clearer.
 
 ## Emphasis nuances
 
@@ -22,8 +22,8 @@ Short-term memory holds about four chunks, which is why direct labels beat a leg
 | Base | Grey gives more contrast than black as a base. Rainbow encodings destroy preattentive value; for ordered values, use saturation of one hue. |
 | Consistency | Do not change colors or chart types for novelty. Change color only to signal a real change of topic or tone. |
 | Colorblind readers | About 8% of men and 0.5% of women, mostly red-green. Never rely on red vs green alone; reinforce with bold, saturation or +/- signs. |
-| Tone | Muted palettes, or a black accent with uppercase titles, read as clinical. Bright palettes suit light topics only. Check cultural connotations for international audiences. |
-| Brand | Use one or two brand colors as accents and keep the rest grey. If the brand color lacks contrast, use black or another accent that does not clash. |
+| Tone | Muted palettes, or a black accent with uppercase titles, read as clinical. Bright palettes can suggest a lighter tone, but may also serve serious topics when contrast, meaning and audience call for them. Check cultural connotations for international audiences. |
+| Brand | One or two brand accents on a grey base are a useful starting point; use more when meaningful categories or comparisons need them. If the brand color lacks contrast, use black or another accent that does not clash. |
 
 ## Position
 

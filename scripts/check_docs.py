@@ -21,6 +21,8 @@ def frontmatter_errors(text):
         key, value = match.groups()
         if key in fields or ": " in value or " #" in value or value[0] in "[]{}&*!|>'\"%@`":
             return ["duplicate field or unsupported plain scalar"]
+        if key == "description" and (not value.strip() or value.strip().lower() in {"true", "false"}):
+            return ["description must be nonempty text, not a boolean"]
         fields[key] = value
     if set(fields) != {"name", "license", "description"}:
         return ["missing frontmatter field"]

@@ -5,7 +5,7 @@
 | Question | Guidance |
 |---|---|
 | Who is the audience? | Name one. A decision maker beats "internal and external stakeholders", and different audiences may need different communications. If credibility is not yet established, show more of the process and evidence. |
-| What should they know or do? | Make a recommendation. Whoever did the analysis knows the data best, and even a wrong recommendation starts the right conversation. When a direct recommendation is inappropriate, propose next steps for the audience to react to. Set the tone: celebrating, alarming, serious or light. |
+| What should they know or do? | Offer an evidence-supported recommendation when warranted. If the evidence is inconclusive, state the uncertainty and leave the recommendation open; propose next steps to resolve it. Set the tone: celebrating, alarming, serious or light. |
 | How will it be delivered? | Live, the presenter carries the detail, so slides stay sparse. Sent, the page must answer likely questions on its own. One deck serving both tends to serve neither; case-studies.md has the fix. |
 
 Verbs that make the ask concrete: approve, decide, fund, change, adopt, prioritize, stop, start, investigate.

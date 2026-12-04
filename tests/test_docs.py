@@ -30,6 +30,13 @@ class DocumentationTests(unittest.TestCase):
             with self.subTest(invalid=invalid):
                 self.assertTrue(docs.frontmatter_errors(invalid))
 
+    def test_description_requires_nonempty_nonboolean_scalar(self):
+        template = "---\nname: data-storycraft\nlicense: MIT-0\ndescription: {}\n---\n"
+        for value in ["", " ", "   ", "false", "true", "FALSE", "True", " true "]:
+            with self.subTest(value=value):
+                self.assertTrue(docs.frontmatter_errors(template.format(value)))
+        self.assertEqual(docs.frontmatter_errors(template.format("False alarms and trends.")), [])
+
     def test_relative_links_fragments_and_fenced_examples(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as folder:
             root = Path(folder)
