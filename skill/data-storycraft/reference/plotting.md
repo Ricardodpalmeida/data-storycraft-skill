@@ -25,8 +25,8 @@ ax.set_title("Focus rose while comparison stayed flat", loc="left", color=DARK)
 ax.set_ylabel("Units", color=GREY, rotation=0, loc="top", labelpad=25)
 ax.set_xlabel("Quarter", color=GREY, loc="left")
 ax.set_xticks(x, ["Q1", "Q2", "Q3", "Q4"])
-fig.text(0.01, 0.01, "Source: synthetic example", fontsize=8, color=GREY)
+fig.supxlabel("Source: synthetic example", x=0.01, ha="left", fontsize=8, color=GREY)
 # fig.savefig("chart.png", dpi=150)
 ```
 
-Inspect the rendered chart at its delivered size. Endpoint labels can still collide when values converge; adjust offsets, use a legend or split panels instead of covering data. Long names need more right-side space. Prefer horizontal text where it fits; a rotated axis title is acceptable when readable. For missing values use gaps, not zeros, and label any estimates. A line chart may use a disclosed non-zero range; this does not change the zero-baseline default for bars.
+The figure-level source label participates in constrained layout, reserving space below the x-axis label. Keep the synthetic-data caveat when using this example. Inspect the rendered chart at its delivered size. Endpoint labels can still collide when values converge; adjust offsets, use a legend or split panels instead of covering data. Long names need more right-side space. Prefer horizontal text where it fits; a rotated axis title is acceptable when readable. For missing values use gaps, not zeros, and label any estimates. A line chart may use a disclosed non-zero range; this does not change the zero-baseline default for bars.

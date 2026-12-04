@@ -7,6 +7,7 @@
 - Retain recurring-report and iteration tactics while removing human-team training advice from the installed references.
 - Add local documentation/package regression checks and CI, plus new unrun outcome-focused cases and a blind evaluation protocol. Clarify historical benchmark limits without changing recorded outputs or grades.
 - Package the skill's documentation and license, excluding the tested non-payload developer artifacts; matching untracked reference Markdown and symlinks remain outside this filter's safety guarantee.
+- Let constrained layout place the plotting starter's source footer below its x-axis label instead of overlapping it.
 - Qualify reference-level accent, palette and direct-label prescriptions; require evidence-supported recommendations or explicit uncertainty, and reject blank/boolean descriptions in the local subset check.
 
 ## 0.2.7 (2026-12-01)
