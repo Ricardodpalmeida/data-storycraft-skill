@@ -32,11 +32,10 @@ The 3-minute story is what you would say with only three minutes. It survives an
 Audience:  Budget committee that funds school programs
 Ask:       Approve budget to continue the summer science program
 Mechanism: Live presentation, deck circulated afterwards
-Big Idea:  The pilot summer science program improved how students feel
-           about science, so we recommend continuing it; please approve
-           the budget.
+Big Idea:  Students reported more positive views of science after the
+           pilot; we recommend funding a continuation with evaluation.
 ```
 
 ## Storyboarding
 
-Plan the sequence before building anything, with sticky notes or, for an agent, a plain list of slide headlines. A list is cheap to reorder and creates no attachment to built slides. For expensive deliverables, agree the storyboard with the requester first.
+Plan the sequence before building anything, with sticky notes or, for an agent, a plain list of slide headlines. A list is cheap to reorder and creates no attachment to built slides. For expensive deliverables, agree the storyboard when direction is uncertain or the requester needs a checkpoint.

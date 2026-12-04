@@ -10,9 +10,9 @@ Short-term memory holds about four chunks, which is why direct labels beat a leg
 
 ## Emphasis nuances
 
-- Labels on every point clutter. Labels on the two or three points that matter say "look here".
+- Selective labels direct attention; dense lookup may need more labels, a light grid or a table. Check for collisions at the delivered size.
 - In a live setting, reuse one chart several times and highlight a different part each time, from macro to micro. The audience learns the chart once.
-- Highlighting hides whatever is not highlighted. That is right when explaining and wrong when exploring.
+- Emphasis makes other patterns less noticeable. When explaining, preserve relevant counterevidence; when exploring, avoid emphasis that presupposes the answer.
 - Relative size signals relative importance. Give items of equal importance equal size, and check that a layout's proportions were not set by whichever data arrived first.
 
 ## Color
