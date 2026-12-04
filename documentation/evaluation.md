@@ -1,5 +1,7 @@
 # Evaluation protocol
 
+Historical protocol for the original benchmark and tuning rounds. Preserve its assertions and outcomes as records of those tested versions. New outcome-focused cases and blind-grading guidance are in [evals/heldout](../evals/heldout/README.md); they have no model results yet.
+
 The benchmark answers one question: does an agent with the skill communicate data measurably better than the same agent without it?
 
 ## Design
@@ -112,7 +114,10 @@ Scores and findings per round are in [evals/RESULTS.md](../evals/RESULTS.md).
 
 - Each configuration ran once per scenario, so a difference of one assertion is within noise.
 - The grader also wrote the skill and the assertions, and knew which arm produced each output. An independent, blind grader is the obvious next step.
-- Three synthetic scenarios cannot represent all data-communication work.
+- Three synthetic scenarios cannot represent all data-communication work. Repeated tuning on them leaves no held-out test of generalization.
+- Several assertions classified as outcomes reward style choices (gridlines, axis titles, accents). Their scores do not directly measure decision quality or readability for every audience. The Portuguese deck controls passed all non-format assertions.
+- Causal honesty in the churn case and reconciliation of the savings estimate were scenario traps, but neither was directly scored by these assertions. Historical scores do not establish success on those requirements.
+- Published token/time overhead belongs to the tested versions, models and harnesses; it is not a current-model performance estimate.
 - The Claude runs inherited the account's saved writing preferences (for example, no em dashes) in both arms. This affects style equally across arms, and no assertion tests it.
 - Codex subagents were launched by an orchestrating thread rather than one by one from the harness, and its elapsed times include launch overhead.
 - Round 1 had no Haiku control; round 3 adds it.

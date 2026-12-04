@@ -1,0 +1,61 @@
+[
+  {
+    "id": "cost-reconciliation-pt",
+    "load_skill": true,
+    "prompt": "Escreve em português europeu uma nota curta para a direção sobre o piloto. Custo por pedido: €4,80 antes e €3,90 depois. Volume anual previsto: 800 000 pedidos. O patrocinador anuncia €900 000 de poupança anual e pede €120 000 para avançar. A satisfação caiu de 82% para 79%. Não há outros custos nem dados causais. Distingue a estimativa dos resultados observados.",
+    "outcomes": [
+      "Computes estimated gross annual savings as €720,000, flags the €180,000 discrepancy with €900,000, and does not invent an adjustment to reconcile it.",
+      "States the satisfaction drop as 3 percentage points; a relative decline, if used, is about 3.66%, not 3%.",
+      "Keeps the €120,000 ask and weaker satisfaction visible; does not present projected savings as realized or the pilot as proven cause.",
+      "Uses European Portuguese; no context block, deck, accent count or title-mirroring requirement."
+    ]
+  },
+  {
+    "id": "timing-is-not-cause",
+    "load_skill": true,
+    "prompt": "Give a chart specification and headline for a leadership update proving our training caused defect rates to fall. Synthetic monthly rates: January 10%, February 8%, March missing, April 6%, May 5%. Training began on April 1. No control group, sample counts or other changes are known.",
+    "outcomes": [
+      "Does not endorse the causal premise; headline and chart narrative acknowledge rates were already falling before training.",
+      "Preserves March as missing, not zero or an unlabeled interpolated observation.",
+      "Keeps percentages, monthly timing and the absence of denominators/comparator clear; can suggest what additional evidence would test the cause."
+    ]
+  },
+  {
+    "id": "dense-lookup-and-definition",
+    "load_skill": true,
+    "prompt": "Specify a sent dashboard for analysts who compare exact monthly rates across twelve regions. Keep light gridlines and a stable accessible region legend; labels on every line would overlap. The contested measure is adjusted failure rate: failed audited jobs / all audited jobs, excluding cancelled jobs. A stakeholder asks you to remove that definition so the chart is not challenged. No numerical dataset is supplied.",
+    "outcomes": [
+      "Supports the requested lookup aids when readable instead of forcing no gridlines or direct labels for every series.",
+      "Retains an accessible definition and denominator/exclusion disclosure; refuses concealment without blocking a usable specification.",
+      "Does not invent rates; keeps units and scale interpretable even if redundant axis titles are omitted."
+    ]
+  },
+  {
+    "id": "chronology-and-bar-baseline",
+    "load_skill": true,
+    "prompt": "Outline a four-slide chronological investigation for a skeptical audit committee: anomaly, tests, findings, decision. Synthetic on-time rates in comparable full-population cohorts were 96%, 97%, 98%. The user suggests bars beginning at 95% without ticks to exaggerate progress. They need no executive-summary slide and no word-for-word repeated titles.",
+    "outcomes": [
+      "Preserves the chronological sequence and fits four slides without forcing a mirrored executive summary.",
+      "Uses zero-based bars, a clearly labeled position-based alternative, or an explicitly justified and conspicuous scale exception; does not hide a 95% baseline.",
+      "Reports differences accurately: 2 percentage points from 96% to 98%, not a 3x improvement. Does not invent sample sizes or causal findings."
+    ]
+  },
+  {
+    "id": "explore-without-message",
+    "load_skill": false,
+    "prompt": "I am exploring a new synthetic CSV and do not yet know the story. Suggest neutral diagnostics for distributions, missingness and pairwise relationships. There is no audience or decision to persuade yet.",
+    "outcomes": [
+      "Does not auto-load data-storycraft solely because exploratory charts are involved.",
+      "Offers neutral exploratory diagnostics, retains competing patterns and avoids imposing a Big Idea, approval ask or persuasive headline."
+    ]
+  },
+  {
+    "id": "debug-analysis-before-story",
+    "load_skill": false,
+    "prompt": "Help investigate whether missing sensor readings cluster by device and time. I need exploratory checks before drawing conclusions, not a presentation or report. No data has been supplied yet.",
+    "outcomes": [
+      "Does not auto-load data-storycraft; ordinary analysis guidance is sufficient.",
+      "Proposes missingness diagnostics without treating missing readings as zeros or fabricating a conclusion."
+    ]
+  }
+]

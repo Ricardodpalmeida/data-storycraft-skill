@@ -1,5 +1,7 @@
 # How the skill was built
 
+Historical process record for the original build and 0.2.0-era benchmark, with later weak-model rounds through 0.2.2. Counts, templates, timings and scores below describe those iterations, not the current package. Current checks and evidence limits are in [development.md](development.md) and [evaluation.md](evaluation.md#limitations).
+
 data-storycraft was built like a small product: a defined user, a specification written as tests, and changes made only when a measurement called for them.
 
 ```mermaid

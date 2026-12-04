@@ -9,7 +9,7 @@
   <img alt="Works with Claude Code, Claude.ai and Codex" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Claude.ai%20%C2%B7%20Codex-6B7280?style=flat-square">
 </p>
 
-Most charts show data. Few make a point. **data-storycraft** is an Agent Skill that makes your coding agent work like a data storyteller: it starts from the audience and the decision, picks the chart that is easiest to read, strips the clutter, puts the one thing that matters in the only accent color, writes the takeaway as the title, and structures decks so the slide titles alone tell the story.
+Most charts show data. Few make a point. **data-storycraft** is an Agent Skill that makes your coding agent work like a data storyteller: it starts from the audience and the decision, picks the chart that is easiest to read, strips the clutter, uses emphasis to make the message clear, writes the takeaway as the title, and structures decks so the slide titles alone tell the story.
 
 Inspired by Storytelling with Data by Cole Nussbaumer Knaflic.
 
@@ -36,29 +36,31 @@ Real outputs, not mock-ups. Each row is one request run twice by the same model 
 | **Claude Sonnet**<br>xhigh<br><sub>Churn chart for a CFO</sub> | <img src="assets/examples/06-churn-sonnet-without.png" alt="Line chart titled Monthly churn rate by plan, 2025, with gridlines and shading"> | <img src="assets/examples/06-churn-sonnet-with.png" alt="Line chart titled Pro churn more than doubled right after the June price increase"> |
 | | A topic title, gridlines and shading | The takeaway as the title, no gridlines, one accent |
 
-On strong settings the visual gap is smaller, because current models already avoid the worst mistakes; the benchmarks below measure what is left.
+These examples show outputs from the historical benchmark, not a comparison of the current instructions.
 
 ## How it works
 
-The skill runs the same six steps on every chart, slide, deck or report:
+The skill applies six steps to explanatory charts, slides, decks and reports. Exploratory analysis without a settled message is outside its scope.
 
-1. Name the audience, the ask and the delivery, then write the Big Idea in one sentence before touching data.
-2. Pick the chart that is easiest to read for the comparison that matters, with no pies, 3D or second y-axis.
-3. Remove borders, gridlines, legends and default markers, and label the data directly.
-4. Start with everything grey, then bring forward only what carries the message.
-5. Make the title the takeaway, annotate on the chart, and align to the top left.
-6. Build the story with tension and a call to action, so the slide titles alone tell it.
+1. Identify the audience, purpose and delivery; check the evidence before settling on a Big Idea.
+2. Pick a visual for the comparison. Zero-based bars are a strong default; other chart and scale choices need clear encoding.
+3. Remove decoration, keeping axes, light gridlines, legends or labels when they help readers.
+4. Use restrained, accessible emphasis with consistent meanings across visuals.
+5. Prefer a supported takeaway title, readable labels and visible units, sources and caveats.
+6. Choose a story order for the audience, including chronological decks when appropriate.
 
-A final checklist closes the loop: the agent fixes every "no" before it delivers. For reviews, it leads with the single biggest problem and a fix for each issue.
+Data honesty holds throughout: preserve missing values, recompute derived figures, disclose contradictions and scales, and avoid unsupported causal claims. Context blocks, accent quotas and verbatim slide-summary templates are not required. Reviews prioritize the biggest problem and concrete fixes.
 
 ## Benchmarks
+
+Historical results below describe the tested versions, chiefly 0.2.0 through 0.2.2. The author graded unblinded outputs after repeated tuning on the same three scenarios. Several checks reward design conventions; causal honesty and the savings discrepancy were not directly graded. These scores do not establish current-model efficacy or improvement from the current revision. See the [limitations](documentation/evaluation.md#limitations) and the [new held-out evaluation plan](evals/heldout/README.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.png">
   <img alt="Dumbbell chart: without the skill, Claude Sonnet at xhigh passed 64% of checks, Claude Haiku 77% at xhigh and 73% at medium, Codex 73%; with the skill, 100% for all except Claude Haiku at medium with 95%." src="assets/benchmark-light.png">
 </picture>
 
-Three realistic tasks ran on three agents, Claude Haiku at two reasoning levels: a churn chart for a CFO, a fix for a confusing slide (3D pie, dual axis, truncated bars) and a six-slide executive deck written in Portuguese. Each agent is its own control group. Both arms use the same model, the same reasoning level, the same user message and the same inputs, so the skill is the only difference. Every run was an independent agent graded against 22 objective assertions, and every chart was checked by eye.
+Three realistic tasks ran on three agents, Claude Haiku at two reasoning levels: a churn chart for a CFO, a fix for a confusing slide (3D pie, dual axis, truncated bars) and a six-slide executive deck written in Portuguese. Each agent is its own control group. Both arms use the same model, the same reasoning level, the same user message and the same inputs, so the skill is the only difference. Every run was an independent agent graded against 22 binary assertions, and every chart was checked by eye.
 
 | Agent | Model | Reasoning | With skill | Without skill |
 |---|---|---|---|---|
@@ -88,7 +90,7 @@ The test data was written for these evals, and each set hides a trap that a care
 
 All data is synthetic. The inputs are in [evals/inputs](evals/inputs) and the assertions in [evals/scenarios](evals/scenarios).
 
-Four of the 22 assertions check the skill's own conventions, such as stating a Big Idea or mirroring the executive summary in the slide titles. Without them, the skill still wins on every agent: 18 of 18 against 14 (Sonnet), 16 (Haiku at xhigh and at medium) and 15 (Codex). The gaps the control groups left are the ones the method targets: topic titles instead of takeaways, missing axis titles, leftover gridlines and two or more colors competing for attention. Each cell is a single run, so read the numbers as direction rather than precision. Scores and outputs are in [evals/RESULTS.md](evals/RESULTS.md); the protocol, the models and reasoning levels, and the exact prompts given to each arm are in [documentation/](documentation/).
+Four of the 22 assertions were marked as method-format checks, such as stating a Big Idea or mirroring summary bullets. Excluding them, historical scores were 18/18 with the skill against 14 (Sonnet), 16 (Haiku at xhigh and medium) and 15 (Codex). Several remaining checks still rewarded style choices such as removing gridlines or using one accent. These scores measure adherence to that rubric, not general communication quality; the Portuguese deck controls passed every non-format assertion. Each cell here is a single run. Scores and outputs are in [evals/RESULTS.md](evals/RESULTS.md); the protocol, the models and reasoning levels, and the exact prompts given to each arm are in [documentation/](documentation/).
 
 ## Install
 
@@ -119,7 +121,7 @@ Then ask for what you need: "plot this CSV for my CFO", "this slide is confusing
 
 ```
 skill/data-storycraft/
-├── SKILL.md                    workflow, rules, output templates, final check
+├── SKILL.md                    workflow, data honesty, visual defaults, final check
 └── reference/                  one file per topic, loaded on demand
     ├── context.md              audience, Big Idea, storyboarding
     ├── choosing-visuals.md     charts beyond the defaults
@@ -130,13 +132,17 @@ skill/data-storycraft/
     ├── storytelling.md         three acts, delivery, clarity tactics
     ├── worked-example.md       all six steps on one dataset
     ├── case-studies.md         dark backgrounds, tangled lines, pie replacements
-    └── practice-and-teams.md   iterating and team capability
+    └── plotting.md             optional matplotlib starter and label spacing
 evals/                          scenarios, inputs, outputs and grading
 documentation/                  how it was built, evaluation protocol, exact prompts
 scripts/                        packaging and image generators
 ```
 
-SKILL.md stays at 134 lines and loads only the reference a task needs, following Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
+SKILL.md keeps the core method short and loads only the reference a task needs, following Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
+
+## Development checks
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v` and `python3 scripts/check_docs.py`. Python 3.10+ and the existing Bash/zip packaging tools suffice; no runtime or developer Python packages are required. Checks cover current local links, the package's plain-scalar frontmatter, mapped references, snippet syntax and the real packaging CLI. They do not grade model behavior or rendered readability. See [development and evaluation notes](documentation/development.md).
 
 ## Credits
 

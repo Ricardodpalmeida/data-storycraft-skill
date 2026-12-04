@@ -10,5 +10,8 @@ DIST="$ROOT/dist"
 
 mkdir -p "$DIST"
 rm -f "$DIST/data-storycraft.zip"
-(cd "$ROOT/skill" && zip -qr "$DIST/data-storycraft.zip" data-storycraft -x '*.DS_Store')
+# This skill ships text only. Keep developer files and local environments out.
+(cd "$ROOT/skill" && zip -q "$DIST/data-storycraft.zip" \
+  data-storycraft/SKILL.md data-storycraft/README.md data-storycraft/LICENSE.txt \
+  data-storycraft/reference/*.md)
 echo "Wrote $DIST/data-storycraft.zip"
