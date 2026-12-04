@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-04)
 
 - Separate data honesty from visual defaults; preserve arithmetic, missingness, scale and causal transparency while allowing audience-driven labels, gridlines, accents and deck structures.
 - Reconcile axis and reference guidance, remove advice to hide contested metric definitions, and move the matplotlib starter into an optional reference with explicit label spacing and orientation.
